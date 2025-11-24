@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <!-- ===== CONFIGURAÇÕES GERAIS DA PÁGINA ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ===== META TAGS PARA SEO E REDES SOCIAIS ===== -->
+  <meta name="description" content="Catálogo de bolos, kits festa e doces artesanais da Andrea Silva Confeitaria. Faça sua encomenda!">
+  <meta name="keywords" content="confeitaria, bolos, doces, festa, kit festa, encomenda, natal, são joão">
+  <meta property="og:title" content="Andrea Silva Confeitaria Artesanal">
+  <meta property="og:description" content="Descubra nossos deliciosos bolos, kits para festas e doces sazonais.">
+  <meta property="og:image" content="imagens/capas/capa.jpg"> <!-- Imagem que aparecerá ao compartilhar o link -->
+  <meta property="og:url" content="https://seusite.com.br"> <!-- Substitua pelo seu domínio quando tiver um -->
+  <title>Andrea Silva Confeitaria Artesanal</title> <!-- Título da página que aparece na aba do navegador -->
+  <script src="https://cdn.tailwindcss.com"></script> <!-- Carrega o framework Tailwind CSS para estilização rápida e utilitária -->
+  <link rel="stylesheet" href="style.css"> <!-- Link para uma folha de estilo personalizada (se houver estilos adicionais) -->
+  <style> /* Estilos CSS embutidos para personalizações rápidas */
+    /* Algumas classes básicas do seu CSS original (mantidas aqui para simplificação) */
+    body { font-family: 'Georgia', serif; }
+    .hero-gradient { background: linear-gradient(135deg, #ffffff 0%, #fce7f3 100%); }
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(236, 72, 153, 0.2); }
+    .btn-primary { background: #ee62a8; }
+  </style>
+ </head>
+ <body class="bg-gray-50"> <!-- Define a cor de fundo do corpo da página -->
+
+  <!-- ================================================================================= -->
+  <!-- CABEÇALHO (HEADER) -->
+  <!-- Contém a imagem de capa, foto de perfil, títulos e botão do carrinho. -->
+  <!-- ================================================================================= -->
+  <!-- Cabeçalho com imagem de fundo -->
+  <header 
+    class="shadow-md sticky top-0 z-50 bg-cover bg-center" 
+    style="background-image: url('imagens/capas/capa.jpg');">
+    <!-- Overlay para escurecer a imagem e melhorar a legibilidade do texto -->
+    <div class="bg-black bg-opacity-40">
+      <div class="max-w-7xl mx-auto px-4 py-4">
+      <div class="flex justify-between items-center">
+        <!-- Seção esquerda do cabeçalho com logo e nome -->
+      <div class="flex items-center gap-4">
+        <!-- Logo/Foto de Perfil -->
+        <div class="w-24 h-24 rounded-full overflow-hidden shadow-lg border-2 border-pink-300 bg-white -mb-8 z-20">
+          <img id="profile-pic" src="imagens/capas/perfil.jpg" alt="Foto de perfil Andrea Confeitaria" class="w-full h-full object-contain object-center scale-110">
+        </div>
+        <!-- Nome e Título -->
+        <div class="mt-4">
+        <!-- ===== TÍTULOS DO CABEÇALHO ===== -->
+        <h1 class="text-3xl font-bold text-white">Andrea Silva</h1>
+        <p class="text-sm text-pink-300">Confeitaria Artesanal</p>
+        </div>
+      </div>
+      <!-- ===== BOTÃO DO CARRINHO ===== -->
+      <!-- Botão do Carrinho de Compras -->
+      <button id="cart-btn" class="relative bg-pink-500 text-white px-6 py-3 rounded-full font-semibold btn-primary">
+          <span aria-hidden="true">🛒</span> Carrinho
+          <span id="cart-count" class="absolute -top-2 -right-2 bg-pink-600 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold">0</span>
+      </button>
+      </div>
+     </div>
+    </div>
+  </header>
+  <!-- ================================================================================= -->
+  <!-- BARRA DE NAVEGAÇÃO (ABAS DE CATEGORIAS) -->
+  <!-- Para adicionar uma nova categoria, copie um dos botões, altere o texto e o valor em `filterProducts('Sua Nova Categoria', this)`. -->
+  <!-- Lembre-se de usar o mesmo nome de categoria nos produtos dentro do Dados.json. -->
+  <!-- ================================================================================= -->
+  <!-- Barra de Navegação com abas para filtrar produtos -->
+  <nav class="bg-white shadow-md sticky top-[88px] z-40 -mt-8">
+  <div class="max-w-7xl mx-auto px-4">
+   <div class="flex overflow-x-auto"> <!-- `overflow-x-auto` permite rolar as abas horizontalmente em telas pequenas -->
+    <!-- Cada botão chama a função `filterProducts` do Script.js para filtrar o conteúdo exibido -->
+    <!-- ===== BOTÃO SEÇÃO KITS FESTA ===== -->
+    <button onclick="filterProducts('Kits Festa', this)" class="tab-btn px-6 py-4 font-bold text-gray-600 hover:text-pink-500 border-b-4 border-transparent whitespace-nowrap" id="tab-kits"> 🍰 Bolos e Kits </button>
+    <!-- ===== BOTÃO SEÇÃO NATAL ===== -->
+    <button onclick="filterProducts('Natal', this)" class="tab-btn px-6 py-4 font-bold text-gray-600 hover:text-pink-500 border-b-4 border-transparent whitespace-nowrap" id="tab-natal"> 🎄 Natal </button>
+    <!-- ===== BOTÃO SEÇÃO JUNINO ===== -->
+    <button onclick="filterProducts('Junino', this)" class="tab-btn px-6 py-4 font-bold text-gray-600 hover:text-pink-500 border-b-4 border-transparent whitespace-nowrap" id="tab-junino"> 🌽 Junino </button>
+    <button onclick="filterProducts('Galeria', this)" class="tab-btn px-6 py-4 font-bold text-gray-600 hover:text-pink-500 border-b-4 border-transparent" id="tab-galeria"> 📸 Galeria </button>
+   </div>
+  </div>
+ </nav>
+  <!-- Conteúdo Principal da Página -->
+  <!-- ================================================================================= -->
+  <!-- CONTEÚDO PRINCIPAL -->
+  <!-- É aqui que a busca, os produtos e a galeria são exibidos. -->
+  <!-- Para adicionar uma nova seção, crie um novo bloco <section> aqui. -->
+  <!-- ================================================================================= -->
+  <main class="max-w-7xl mx-auto px-4 py-8">
+   <!-- ===== CAMPO DE BUSCA ===== -->
+   <!-- Campo de Busca com Ícone -->
+   <div class="mb-8 px-4 relative">
+     <!-- O `placeholder` é o texto que aparece dentro do campo antes de digitar. -->
+     <input type="text" id="searchInput" placeholder="Busque por bolos, kits, tortas e mais..." class="w-full p-4 pl-12 border border-gray-300 rounded-full shadow-sm focus:ring-pink-500 focus:border-pink-500">
+     <!-- Ícone de Lupa (SVG) -->
+     <div class="absolute left-8 top-1/2 -translate-y-1/2">
+       <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+         <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+       </svg>
+     </div>
+   </div>
+
+   <!-- ===== TÍTULO DA SEÇÃO DE PRODUTOS ===== -->
+   <h2 class="text-3xl font-bold text-center text-pink-600 mb-8">Nossos Produtos</h2>
+   <!-- O container abaixo é onde o JavaScript insere os cards dos produtos. NÃO REMOVA `id="products-container"`. -->
+   <!-- Container onde os produtos serão inseridos dinamicamente pelo JavaScript -->
+   <div id="products-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    </div>
+   <!-- Mensagem que aparece quando a busca não encontra nenhum produto. O texto pode ser alterado aqui. -->
+   <!-- Mensagem para quando não houver resultados -->
+   <div id="no-results" class="hidden text-center py-10">
+     <p class="text-xl text-gray-500">Nenhum produto encontrado.</p>
+   </div>
+   <!-- ===== TÍTULO DA SEÇÃO DE GALERIA ===== -->
+   <h2 class="text-3xl font-bold text-center text-pink-600 mt-12 mb-8">Galeria de Fotos</h2>
+   <!-- O container abaixo é onde o JavaScript insere as fotos da galeria. NÃO REMOVA `id="gallery-container"`. -->
+   <!-- Container onde as imagens da galeria serão inseridas dinamicamente pelo JavaScript -->
+   <div id="gallery-container" class="flex flex-wrap justify-center gap-6 p-6">
+    </div>
+  </main>
+
+  <!-- ================================================================================= -->
+  <!-- RODAPÉ (FOOTER) -->
+  <!-- Contém os links de contato, botão da história e direitos autorais. -->
+  <!-- ================================================================================= -->
+  <!-- Rodapé da Página -->
+  <footer class="bg-gray-800 text-white mt-12 py-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <!-- Container principal do rodapé com Flexbox -->
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        
+        <!-- Lado Esquerdo: Contatos -->
+        <div class="flex flex-col items-center md:items-start gap-4">
+          <!-- ===== LINK DO WHATSAPP ===== (Altere o link em `href` se necessário) -->
+          <!-- WhatsApp -->
+          <a href="https://wa.me/5581985608816" target="_blank" class="flex items-center gap-3 text-gray-300 hover:text-pink-400 transition-colors">
+            <!-- Ícone do WhatsApp (SVG) -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 fill-current" viewBox="0 0 448 512">
+              <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 .2c57.3 0 108.7 21.8 148.8 61.9C333.1 118.8 280.7 96 223.9 96c-121.4 0-219.8 98.4-219.8 219.8 0 36.5 9 71.1 25.4 102.4l-31.3 101.8 104.5-27.4c30.4 15.3 64.4 24.2 100.2 24.2 121.4 0 219.8-98.4 219.8-219.8 0-57.3-22.1-110.8-61.9-150.6z"/>
+            </svg>
+            <span>Entre em contato pelo WhatsApp</span>
+          </a>
+          <!-- ===== LINK DO INSTAGRAM ===== (Altere o link em `href` se necessário) -->
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/andreasilva1155?igsh=MWNxd3p1Y2N0em9nYw==" target="_blank" class="flex items-center gap-3 text-gray-300 hover:text-pink-400 transition-colors">
+            <!-- Ícone do Instagram (SVG) -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-current" viewBox="0 0 448 512">
+              <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            </svg>
+            <span>Siga nossa página no Instagram</span>
+          </a>
+        </div>
+
+        <!-- ===== BOTÃO CONHEÇA MINHA HISTÓRIA ===== -->
+        <!-- Para alterar o texto deste botão, modifique o conteúdo dentro da tag <button>. -->
+        <!-- Lado Direito: Botão da História -->
+        <div class="text-center md:text-right">
+          <button id="open-story-btn" class="bg-pink-500 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-pink-600 transition-transform transform hover:scale-105">
+            📖 Conheça Minha História
+          </button>
+        </div>
+
+      </div>
+      <!-- ===== TEXTO DE DIREITOS AUTORAIS ===== -->
+      <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-500 text-sm">
+        <p>&copy; 2025 Andrea Silva Confeitaria. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================================= -->
+  <!-- MODAIS (JANELAS POP-UP) -->
+  <!-- As seções abaixo são as janelas que abrem sobre o conteúdo principal, como o carrinho e a história. -->
+  <!-- O conteúdo delas é, em grande parte, gerenciado pelo JavaScript. -->
+  <!-- ================================================================================= -->
+
+  <!-- Modal para exibir detalhes do produto. Fica oculto (`hidden`) por padrão. -->
+  <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-xl p-8 max-w-lg w-full m-4 relative">
+      <!-- Botão de Fechar -->
+      <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl font-bold">&times;</button>
+      
+      <!-- Conteúdo do Modal (será preenchido dinamicamente pelo JavaScript) -->
+      <div id="modal-content">
+        <!-- Exemplo: <h2 class="text-3xl font-bold">Nome do Produto</h2> ... -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal do Carrinho de Compras -->
+  <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-xl p-6 max-w-lg w-full m-4 relative flex flex-col" style="max-height: 90vh;">
+      <!-- Cabeçalho do Modal -->
+      <div class="flex justify-between items-center mb-4 border-b pb-3">
+        <h2 class="text-2xl font-bold text-gray-800">Meu Carrinho</h2>
+        <button id="close-cart-btn" class="text-gray-500 hover:text-gray-800 text-2xl font-bold">&times;</button>
+      </div>
+      
+      <!-- Itens do Carrinho (com rolagem) -->
+      <div id="cart-items-container" class="flex-grow overflow-y-auto mb-4 pr-2">
+        <!-- Itens serão inseridos aqui pelo JavaScript -->
+      </div>
+      
+      <!-- Rodapé do Modal -->
+      <div class="border-t pt-4">
+        <!-- Formulário de Dados do Cliente -->
+        <div class="space-y-3 mb-4">
+          <h3 class="text-lg font-semibold text-gray-700">Dados para Entrega</h3>
+          <input type="text" id="checkout-name" placeholder="Nome Completo" class="w-full p-2 border border-gray-300 rounded-md">
+          <input type="tel" id="checkout-phone" placeholder="Telefone (WhatsApp)" class="w-full p-2 border border-gray-300 rounded-md">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="date" id="checkout-date" class="w-full p-2 border border-gray-300 rounded-md">
+            <input type="time" id="checkout-time" class="w-full p-2 border border-gray-300 rounded-md">
+          </div>
+        </div>
+
+        <!-- ===== AVISO DE PRAZO DE 7 DIAS ===== -->
+        <!-- Altere o texto abaixo para modificar o aviso de prazo no carrinho. -->
+        <!-- Mensagem de Aviso -->
+        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-3 rounded-md mb-4">
+          <p class="font-bold">📢 Atenção</p>
+          <p>Pedidos devem ser feitos com no mínimo 7 dias de antecedência.</p>
+        </div>
+
+        <!-- Total e Botão de Finalizar -->
+        <div class="flex justify-between items-center">
+          <span id="cart-total" class="text-xl font-bold text-gray-800">Total: R$ 0,00</span>
+        <button id="checkout-btn" class="w-full bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors">Finalizar Pedido no WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Personalização de Kits -->
+  <div id="personalization-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-xl p-6 max-w-2xl w-full m-4 relative flex flex-col" style="max-height: 90vh;">
+      <!-- Cabeçalho do Modal -->
+      <div class="flex justify-between items-center mb-4 border-b pb-3">
+        <h2 id="personalization-title" class="text-2xl font-bold text-gray-800">Personalize seu Kit</h2>
+        <button id="close-personalization-btn" class="text-gray-500 hover:text-gray-800 text-2xl font-bold">&times;</button>
+      </div>
+      
+      <!-- Conteúdo da Personalização (com rolagem) -->
+      <div class="flex-grow overflow-y-auto mb-4 space-y-6">
+        <!-- Seção de Docinhos (será preenchida via JS) -->
+        <div id="docinhos-section" class="hidden">
+          <h3 class="text-xl font-bold text-pink-600 mb-2">🧁 DOCINHOS</h3>
+          <p class="text-sm text-gray-600 mb-3">Selecionados: <span id="docinhos-count">0</span> / <span id="docinhos-max">0</span></p>
+          <div id="docinhos-list" class="space-y-2"></div>
+          <p id="docinhos-warning" class="text-red-500 text-sm mt-2 hidden">Quantidade máxima atingida para este kit</p>
+        </div>
+        <!-- Seção de Salgados (será preenchida via JS) -->
+        <div id="salgados-section" class="hidden">
+          <h3 class="text-xl font-bold text-pink-600 mb-2">🥟 SALGADOS</h3>
+          <p class="text-sm text-gray-600 mb-3">Selecionados: <span id="salgados-count">0</span> / <span id="salgados-max">0</span></p>
+          <div id="salgados-list" class="space-y-2"></div>
+          <p id="salgados-warning" class="text-red-500 text-sm mt-2 hidden">Quantidade máxima atingida para este kit</p>
+        </div>
+      </div>
+      
+      <!-- Rodapé do Modal -->
+      <div class="border-t pt-4">
+        <button id="confirm-personalization-btn" class="w-full bg-pink-500 text-white py-3 rounded-lg font-semibold hover:bg-pink-600 transition-colors">Confirmar e Adicionar ao Carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal da História -->
+  <div id="story-modal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50 p-4 transition-opacity duration-300 opacity-0">
+    <div class="bg-white rounded-lg shadow-xl p-6 max-w-2xl w-full m-4 relative flex flex-col" style="max-height: 90vh;">
+      <!-- Cabeçalho do Modal -->
+      <div class="flex justify-between items-center mb-4 border-b pb-3">
+        <h2 class="text-2xl font-bold text-pink-600">A História por Trás da Confeitaria</h2>
+        <button id="close-story-btn" class="text-gray-500 hover:text-gray-800 text-2xl font-bold">&times;</button>
+      </div>
+      
+      <!-- Conteúdo da História (com rolagem) -->
+      <!-- ===== TEXTO DO MODAL "CONHEÇA MINHA HISTÓRIA" ===== -->
+      <!-- Altere os textos e a imagem desta seção para modificar o conteúdo do modal. -->
+      <div class="flex-grow overflow-y-auto pr-4 text-gray-700 leading-relaxed">
+        <img src="imagens/capas/conheca-minha-historia.jpg" alt="Andrea Silva" class="w-full h-64 object-cover rounded-lg mb-6">
+        
+        <h3 class="text-xl font-semibold mb-2">Um Sonho que Virou Doce</h3>
+        <p class="mb-4">
+          Desde pequena, a cozinha sempre foi meu lugar favorito. Entre panelas e aromas, descobri na confeitaria uma forma de transformar ingredientes simples em momentos de pura felicidade. O que começou como um hobby, fazendo bolos para a família e amigos, floresceu em um sonho: levar esse carinho e sabor para mais pessoas.
+        </p>
+        <p class="mb-4">
+          A Confeitaria Andrea Silva nasceu desse desejo. Cada receita carrega um pedaço da minha história, cada bolo é feito com a mesma dedicação e amor do primeiro. Enfrentei desafios, aprendi, e hoje, meu maior propósito é fazer parte das suas celebrações, tornando cada ocasião ainda mais especial e inesquecível.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para Imagem da Galeria (Lightbox) -->
+  <div id="gallery-image-modal" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center z-50 p-4 transition-opacity duration-300 opacity-0">
+    <!-- Botão de Fechar no canto -->
+    <button id="close-gallery-image-btn" class="absolute top-4 right-6 text-white hover:text-gray-300 text-5xl font-bold z-50">&times;</button>
+    
+    <!-- Container da Imagem -->
+    <div class="relative max-w-4xl max-h-[90vh] w-full h-full flex items-center justify-center">
+      <!-- A imagem clicada será carregada aqui -->
+      <img id="gallery-modal-image" src="" alt="Imagem da Galeria em tamanho grande" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl">
+    </div>
+  </div>
+
+  <!-- Carrega o arquivo JavaScript principal. Deve ser a última coisa antes de fechar o </body>. -->
+  <!-- Carrega o arquivo JavaScript principal que controla a interatividade da página -->
+  <script src="script.js"></script> 
+ </body>
+</html>

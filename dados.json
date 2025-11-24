@@ -1,0 +1,196 @@
+{
+  "_comment_geral": "ESTE É O BANCO DE DADOS DO SITE. Todas as informações dos produtos, galeria e opções de personalização estão aqui. Edite com cuidado.",
+
+  "perfil": {
+    "_comment": "===== FOTO DE PERFIL DO CABEÇALHO =====",
+    "imagem_url": "imagens/capas/perfil.jpg",
+    "alt_text": "Foto de perfil Andrea Confeitaria"
+  },
+
+  "produtos": [
+    {
+      "id": "kit-amor-doce",
+      "categoria": "Kits Festa",
+      "nome": "Kit Amor Doce",
+      "detalhes": {
+        "bolo": "1kg",
+        "cupcakes": 6,
+        "docinhos": 30,
+        "salgados": 0,
+        "topo": 1
+      },
+      "descricao": "Bolo 1kg, 6 cupcakes, 30 docinhos e 1 topo.",
+      "preco": 130.00,
+      "emoji": "📦",
+      "imagem_url": "imagens/kits/kit-amor-doce.jpg"
+    },
+    {
+      "id": "bolo-individual",
+      "categoria": "Kits Festa",
+      "nome": "Bolo Individual",
+      "detalhes": {
+        "bolo": "custom",
+        "cupcakes": 0,
+        "docinhos": 0,
+        "salgados": 0,
+        "topo": 0
+      },
+      "descricao": "Monte um bolo só seu! Escolha o tamanho, a massa e o recheio que mais combinam com você.",
+      "preco": 90.00,
+      "emoji": "🎂",
+      "imagem_url": "imagens/kits/bolo-individual.jpg"
+    },
+    {
+      "id": "kit-encanto",
+      "categoria": "Kits Festa",
+      "nome": "Kit Encanto",
+      "detalhes": {
+        "bolo": "1kg",
+        "docinhos": 15,
+        "salgados": 30,
+        "topo": 1
+      },
+      "descricao": "Bolo 1kg, 15 docinhos, 30 salgados e 1 topo.",
+      "preco": 130.00,
+      "emoji": "📦",
+      "imagem_url": "imagens/kits/kit-festa-completa.jpg"
+    },
+    {
+      "id": "kit-momentos-felizes",
+      "categoria": "Kits Festa",
+      "nome": "Kit Momentos Felizes",
+      "detalhes": {
+        "bolo": "1.5kg",
+        "docinhos": 30,
+        "salgados": 50,
+        "topo": 1
+      },
+      "descricao": "Bolo 1,5kg, 30 docinhos, 50 salgados e 1 topo.",
+      "preco": 170.00,
+      "emoji": "📦",
+      "imagem_url": "imagens/kits/kit-momentos-felizes.jpg"
+    },
+    {
+      "id": "kit-celebracao",
+      "categoria": "Kits Festa",
+      "nome": "Kit Celebração",
+      "detalhes": {
+        "bolo": "1.5kg",
+        "cupcakes": 10,
+        "docinhos": 50,
+        "topo": 1
+      },
+      "descricao": "Bolo 1,5kg, 10 cupcakes, 50 docinhos e 1 topo.",
+      "preco": 180.00,
+      "emoji": "📦",
+      "imagem_url": "imagens/kits/kit-celebracao.jpg"
+    },
+    {
+      "id": "kit-festa-completa",
+      "categoria": "Kits Festa",
+      "nome": "Kit Festa Completa",
+      "detalhes": {
+        "bolo": "2kg",
+        "docinhos": 60,
+        "salgados": 70,
+        "topo": 1
+      },
+      "descricao": "Bolo 2kg, 60 docinhos, 70 salgados e 1 topo.",
+      "preco": 210.00,
+      "emoji": "📦",
+      "imagem_url": "imagens/kits/kit-festa-completa.jpg"
+    },
+
+    { "id": "natal-torta-frango", "categoria": "Natal", "nome": "Torta de Frango (1,5kg)", "descricao": "Torta salgada cremosa de frango.", "preco": 75.00, "emoji": "🥧", "imagem_url": "imagens/especiais/natal/torta-frango.jpg" },
+    { "id": "natal-torta-queijo", "categoria": "Natal", "nome": "Torta Quatro Queijos (1,5kg)", "descricao": "Combinação irresistível de queijos.", "preco": 75.00, "emoji": "🥧", "imagem_url": "imagens/especiais/natal/torta-queijo.jpg" },
+    { "id": "natal-torta-alho", "categoria": "Natal", "nome": "Torta de Alho Poró (1,5kg)", "descricao": "Sabor suave e sofisticado.", "preco": 80.00, "emoji": "🥧", "imagem_url": "imagens/especiais/natal/torta-alho-poro.jpg" },
+    { "id": "natal-torta-camarao", "categoria": "Natal", "nome": "Torta de Camarão (1,5kg)", "descricao": "Recheio cremoso e generoso.", "preco": 80.00, "emoji": "🥧", "imagem_url": "imagens/especiais/natal/torta-camarao.jpg" },
+    { "id": "natal-torta-palmito", "categoria": "Natal", "nome": "Torta de Palmito (1,5kg)", "descricao": "Opção vegetariana deliciosa.", "preco": 80.00, "emoji": "🥧", "imagem_url": "imagens/especiais/natal/torta-palmito.jpg" },
+    { "id": "natal-torta-individual", "categoria": "Natal", "nome": "Torta Salgada Individual (750ml)", "descricao": "Porção individual de torta salgada.", "preco": 20.00, "emoji": "🥮", "imagem_url": "imagens/especiais/natal/torta-individual.jpg" },
+    { "id": "natal-bolo-frutas", "categoria": "Natal", "nome": "Bolo Natalino com Frutas", "descricao": "Bolo festivo tradicional.", "preco": 60.00, "emoji": "🍰", "imagem_url": "imagens/especiais/natal/bolo-natalino-frutas.jpg" },
+    { "id": "natal-bolo-decorado", "categoria": "Natal", "nome": "Bolo Decorado (1kg)", "descricao": "Bolo temático de Natal.", "preco": 80.00, "emoji": "🍰", "imagem_url": "imagens/especiais/natal/bolo-decorado-natal.jpg" },
+    { "id": "natal-bombom", "categoria": "Natal", "nome": "Bombom de Uva/Morango (1kg)", "descricao": "Sobremesa clássica e deliciosa.", "preco": 80.00, "emoji": "🍮", "imagem_url": "imagens/especiais/natal/bombom-uva-morango.jpg" },
+    { "id": "Natal-manjar", "categoria": "Natal", "nome": "Manjar de Coco (1kg)", "descricao": "Doçura suave com calda de ameixa.", "preco": 70.00, "emoji": "🍮", "imagem_url": "imagens/especiais/natal/manjar.jpg" },
+    { "id": "Natal-pudim", "categoria": "Natal", "nome": "Pudim (1kg)", "descricao": "Pudim de leite condensado cremoso.", "preco": 40.00, "emoji": "🍮", "imagem_url": "imagens/especiais/natal/pudim.jpg" },
+    { "id": "Natal-torta-limao", "categoria": "Natal", "nome": "Torta de Limão (1kg)", "descricao": "Refrescante e saborosa.", "preco": 80.00, "emoji": "🍮", "imagem_url": "imagens/especiais/natal/torta-limao.jpg" },
+    { "id": "natal-morangooffe", "categoria": "Natal", "nome": "MorangoOffe (1kg)", "descricao": "Combinação perfeita de morango e doce de leite.", "preco": 80.00, "emoji": "🍮", "imagem_url": "imagens/especiais/natal/morangooffe.jpg" },
+    { "id": "natal-banoffe", "categoria": "Natal", "nome": "Banoffe (1kg)", "descricao": "Torta de banana com doce de leite.", "preco": 80.00, "emoji": "🍮", "imagem_url": "imagens/especiais/natal/banoffe.jpg" },
+    { "id": "natal-holandesa", "categoria": "Natal", "nome": "Torta Holandesa (1kg)", "descricao": "Creme holandês com cobertura de chocolate.", "preco": 80.00, "emoji": "🍮", "imagem_url": "imagens/especiais/natal/torta-holandesa.jpg" },
+
+    { "id": "junino-bolo-milho-g", "categoria": "Junino", "nome": "Bolo de Milho (Grande)", "descricao": "Clássico bolo de milho fofinho.", "preco": 35.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/bolo-milho-grande.jpg" },
+    { "id": "junino-bolo-milho-p", "categoria": "Junino", "nome": "Bolo de Milho (Pequeno)", "descricao": "Clássico bolo de milho fofinho.", "preco": 20.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/bolo-milho-pequeno.jpg" },
+    { "id": "junino-bolo-fuba-g", "categoria": "Junino", "nome": "Bolo de Fubá (Grande)", "descricao": "Bolo caseiro com sabor de festa junina.", "preco": 35.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/bolo-fuba-grande.jpg" },
+    { "id": "junino-bolo-fuba-p", "categoria": "Junino", "nome": "Bolo de Fubá (Pequeno)", "descricao": "Bolo caseiro com sabor de festa junina.", "preco": 20.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/bolo-fuba-pequeno.jpg" },
+    { "id": "junino-bolo-macaxeira-g", "categoria": "Junino", "nome": "Bolo de Macaxeira (Grande)", "descricao": "Bolo cremoso e delicioso.", "preco": 35.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/bolo-macaxeira-grande.jpg" },
+    { "id": "junino-bolo-macaxeira-p", "categoria": "Junino", "nome": "Bolo de Macaxeira (Pequeno)", "descricao": "Bolo cremoso e delicioso.", "preco": 20.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/bolo-macaxeira-pequeno.jpg" },
+    { "id": "junino-bolo-goiabada-g", "categoria": "Junino", "nome": "Bolo de Goiabada (Grande)", "descricao": "Combinação perfeita de massa fofinha e goiabada.", "preco": 35.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/bolo-goiabada-grande.jpg" },
+    { "id": "junino-bolo-goiabada-p", "categoria": "Junino", "nome": "Bolo de Goiabada (Pequeno)", "descricao": "Combinação perfeita de massa fofinha e goiabada.", "preco": 20.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/bolo-goiabada-pequeno.jpg" },
+    { "id": "junino-bolo-pe-moleque-g", "categoria": "Junino", "nome": "Bolo Pé de Moleque (Grande)", "descricao": "Sabor marcante de amendoim e rapadura.", "preco": 35.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/bolo-pe-moleque-grande.jpg" },
+    { "id": "junino-bolo-pe-moleque-p", "categoria": "Junino", "nome": "Bolo Pé de Moleque (Pequeno)", "descricao": "Sabor marcante de amendoim e rapadura.", "preco": 20.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/bolo-pe-moleque-pequeno.jpg" },
+    { "id": "junino-bolo-mandioca-g", "categoria": "Junino", "nome": "Bolo de Massa de Mandioca (Grande)", "descricao": "Tradicional e muito saboroso.", "preco": 35.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/bolo-mandioca-grande.jpg" },
+    { "id": "junino-bolo-mandioca-p", "categoria": "Junino", "nome": "Bolo de Massa de Mandioca (Pequeno)", "descricao": "Tradicional e muito saboroso.", "preco": 20.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/bolo-mandioca-pequeno.jpg" },
+    { "id": "junino-pamonha", "categoria": "Junino", "nome": "Pamonha", "descricao": "Delícia de milho verde, doce e cremosa.", "preco": 10.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/pamonha.jpg" },
+    { "id": "junino-mungunza", "categoria": "Junino", "nome": "Mungunzá", "descricao": "Doce cremoso de milho branco com coco.", "preco": 10.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/mungunza.jpg" },
+    { "id": "junino-canjica-g", "categoria": "Junino", "nome": "Canjica", "descricao": "Creme de milho delicioso e tradicional.", "preco": 20.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/canjica-grande.jpg" },
+    { "id": "junino-canjica-p", "categoria": "Junino", "nome": "Canjica (Pequena)", "descricao": "Creme de milho delicioso e tradicional.", "preco": 6.00, "emoji": "🌽", "imagem_url": "imagens/especiais/juninos/canjica-pequena.jpg" }
+  ],
+  "galeria_fotos": [
+    {"url": "imagens/bolos/chadebb.jpg"},
+    {"url": "imagens/bolos/churrasco.jpg"},
+    {"url": "imagens/bolos/chuteira.jpg"},
+    {"url": "imagens/bolos/floresazuis.jpg"},
+    {"url": "imagens/bolos/lilas.jpg"},
+    {"url": "imagens/bolos/pedro.jpg"},
+    {"url": "imagens/bolos/pretoborboleta.jpg"},
+    {"url": "imagens/bolos/simplescalda.jpg"},
+    {"url": "imagens/bolos/will.jpg"},
+    {"url": "imagens/bolos/festa40.jpg"},
+    {"url": "imagens/bolos/layza.jpg"},
+    {"url": "imagens/bolos/nautico.jpg"},
+    {"url": "imagens/bolos/stitch.jpg"},
+    {"url": "imagens/bolos/musica.jpg"},
+    {"url": "imagens/bolos/formaturakauan.jpg"},
+    {"url": "imagens/bolos/vaquinha.jpg"},
+    {"url": "imagens/bolos/praia.jpg"},
+    {"url": "imagens/bolos/angelina.jpg"},
+    {"url": "imagens/bolos/frases.jpg"},
+    {"url": "imagens/bolos/leao.jpg"},
+    {"url": "imagens/bolos/santacruz.jpg"}
+  ],
+  "opcoes_docinhos": [
+    "Brigadeiro",
+    "Beijinho",
+    "Cajuzinho",
+    "Casadinho",
+    "Moranguinho"
+  ],
+  "opcoes_salgados": [
+    "Coxinha",
+    "Bolinha de queijo",
+    "Enroladinho",
+    "Kibe"
+  ],
+  "bolo_personalizado": {
+    "_comment": "===== OPÇÕES E PREÇOS DO BOLO PERSONALIZADO =====",
+    "tamanhos": [
+      { "tamanho": "1kg", "preco": 90.00, "_comment_preco": "Valor atual do kg do bolo — alterar aqui sempre que mudar o preço" },
+      { "tamanho": "1.5kg", "preco": 120.00 },
+      { "tamanho": "2kg", "preco": 160.00 },
+      { "tamanho": "2.5kg", "preco": 200.00 },
+      { "tamanho": "3kg", "preco": 240.00 }
+    ],
+    "massas": [
+      "Chocolate",
+      "Baunilha",
+      "Mesclado",
+      "Red Velvet"
+    ],
+    "recheios": [
+      "Brigadeiro",
+      "Ninho",
+      "Doce de Leite",
+      "Chocolate Branco",
+      "Morango"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+/* ================================================================================= */
+/* ARQUIVO DE ESTILOS PERSONALIZADOS (CSS) */
+/* Aqui ficam os estilos que não são facilmente feitos com o Tailwind CSS. */
+/* ================================================================================= */
+
+/* ===== AJUSTE DE LAYOUT DO CABEÇALHO ===== */
+/* Adicionado para ajustar a sobreposição da foto de perfil */
+header .w-20 {
+    margin-top: 0; /* Removido para simplificar no HTML */
+}
+
+/* ===== AJUSTE DE LAYOUT DA BARRA DE NAVEGAÇÃO ===== */
+/* Ajuste simples para sobrepor a nav bar no header */
+nav {
+    margin-top: -32px; /* Empurra a barra de navegação para cima, sobrepondo a parte de baixo da imagem de capa. */
+    padding-top: 40px; /* Adiciona padding para o conteúdo não ser escondido */
+}
+
+/* ===== ESTILOS DA GALERIA DE FOTOS ===== */
+/* Estilo para a Galeria de Bolhas (Fotos Arredondadas e Menores) */
+.gallery-bubble {
+    /* Para alterar o tamanho das bolhas da galeria, ajuste width e height. */
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Torna o elemento circular (bolha) */
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.gallery-bubble:hover {
+    transform: translateY(-5px) scale(1.05); /* Efeito "flutuante" */
+    /* ===== COR DA SOMBRA AO PASSAR O MOUSE ===== */
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+}
+
+.gallery-bubble img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Garante que a imagem preencha a bolha sem distorcer. */
+}
+
+/* Novo estilo para o botão principal do produto */
+.btn-select-order {
+    background-color: #ec4899;
+    color: white;
+    font-weight: bold;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s;
+}
+
+.btn-select-order:hover {
+    background-color: #db2777;
+}
+
+/* ===== AJUSTES DE EXIBIÇÃO DOS MODAIS ===== */
+/* Garante que o modal seja exibido como flex quando não estiver escondido */
+#product-modal:not(.hidden) {
+    display: flex;
+}
+
+/* Garante que o modal da história seja exibido como flex e tenha transição */
+#story-modal:not(.hidden) {
+    display: flex;
+}
